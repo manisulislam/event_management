@@ -1,0 +1,149 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<style>
+.event-container {
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 2rem;
+    background-color: #fef2f2;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.event-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.event-header h1 {
+    color: #2563eb;
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+}
+
+.event-header p {
+    color: #444;
+    font-size: 1rem;
+}
+
+.events-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+.event-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.event-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+}
+
+.event-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.event-card-content {
+    padding: 1rem;
+    flex-grow: 1;
+}
+
+.event-card-content h3 {
+    color: #2563eb;
+    margin-bottom: 0.5rem;
+}
+
+.event-card-content p {
+    color: #555;
+    font-size: 0.95rem;
+    margin-bottom: 0.5rem;
+}
+
+.event-card-content .btn-view {
+    margin-top: auto;
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    background-color: #2563eb;
+    color: white;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: background-color 0.3s;
+}
+
+.event-card-content .btn-view:hover {
+    background-color: #1d4ed8;
+}
+
+.category-filter {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.category-filter a {
+    display: inline-block;
+    margin: 0.2rem 0.5rem;
+    padding: 0.5rem 1rem;
+    background-color: #dc2626;
+    color: white;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: background-color 0.3s;
+}
+
+.category-filter a:hover {
+    background-color: #b91c1c;
+}
+</style>
+
+<div class="event-container">
+    <div class="event-header">
+        <h1>🎫 Upcoming Events</h1>
+        <p>Browse all published events and join your favorite ones!</p>
+    </div>
+
+    <!-- Categories -->
+    <div class="category-filter">
+        <a href="{% url 'events:event_list' %}">All</a>
+        {% for cat in categories %}
+        <a href="{% url 'events:events_by_category' cat.id %}">{{ cat.name }}</a>
+        {% endfor %}
+    </div>
+
+    <!-- Event Grid -->
+    <div class="events-grid">
+        {% for event in events %}
+        <div class="event-card">
+            {% if event.banner %}
+                <img src="{{ event.banner.url }}" alt="{{ event.title }}">
+            {% else %}
+                <img src="{% static 'images/default-event.jpg' %}" alt="Default Event Banner">
+            {% endif %}
+            <div class="event-card-content">
+                <h3>{{ event.title }}</h3>
+                <p><strong>Date:</strong> {{ event.start_date|date:"M d, Y H:i" }} - {{ event.end_date|date:"M d, Y H:i" }}</p>
+                <p><strong>Location:</strong> {{ event.location }}</p>
+                <p><strong>Organizer:</strong> {{ event.organizer.get_full_name }}</p>
+                <a href="{% url 'events:event_detail' event.id %}" class="btn-view">View Details</a>
+            </div>
+        </div>
+        {% empty %}
+        <p style="text-align:center; color:#555;">No events available at the moment.</p>
+        {% endfor %}
+    </div>
+</div>
+
+{% endblock %}

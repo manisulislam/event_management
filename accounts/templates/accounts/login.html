@@ -1,0 +1,108 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<style>
+  .form-container {
+    max-width: 520px;
+    margin: auto;
+    padding: 2rem;
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  }
+
+  .form-container h2 {
+    text-align: center;
+    color: #2563eb;
+    margin-bottom: 1.5rem;
+    font-size: 1.75rem;
+  }
+
+  label {
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+    display: block;
+    color: #374151;
+    font-size: 0.95rem;
+  }
+
+  input {
+    padding: 0.65rem;
+    border-radius: 6px;
+    border: 1px solid #d1d5db;
+    width: 100%;
+    font-size: 0.95rem;
+    margin-bottom: 1rem;
+  }
+
+  button {
+    margin-top: 1.5rem;
+    padding: 0.9rem;
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 1rem;
+    cursor: pointer;
+    width: 100%;
+  }
+
+  button:hover {
+    background-color: #1e40af;
+  }
+
+  .error {
+    color: #dc2626;
+    font-size: 0.85rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .extra-links {
+    text-align: center;
+    margin-top: 1rem;
+    font-size: 0.9rem;
+  }
+
+  .extra-links a {
+    color: #2563eb;
+    text-decoration: none;
+    font-weight: 500;
+  }
+
+  .extra-links a:hover {
+    text-decoration: underline;
+  }
+</style>
+
+<div class="form-container">
+  <h2>🔐 Login to Your Account</h2>
+
+  <form method="post">
+    {% csrf_token %}
+
+    <!-- Username -->
+    <label for="id_username">Username</label>
+    {{ form.username }}
+
+    <!-- Password -->
+    <label for="id_password">Password</label>
+    {{ form.password }}
+
+    <!-- Errors -->
+    {% if form.non_field_errors %}
+      <div class="error">
+        {{ form.non_field_errors }}
+      </div>
+    {% endif %}
+
+    <button type="submit">Login</button>
+  </form>
+
+  <div class="extra-links">
+    <p>
+      Don’t have an account?
+      <a href="{% url 'accounts:register' %}">Create one</a>
+    </p>
+  </div>
+</div>
+{% endblock %}

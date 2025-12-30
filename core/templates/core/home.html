@@ -1,0 +1,258 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<style>
+/* Hero Section with Background Video */
+.hero {
+  position: relative;
+  width: 100%;
+  height: 90vh;
+  overflow: hidden;
+}
+
+.hero video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+}
+
+.hero-overlay {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  color: #fff;
+  text-align: center;
+  background: rgba(0, 0, 0, 0.4);
+  padding: 0 20px;
+}
+
+.hero-overlay h1 {
+  font-size: 3rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.hero-overlay p {
+  font-size: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.hero-overlay .hero-btn {
+  padding: 0.8rem 2rem;
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #fff;
+  background-color: #2563eb;
+  text-decoration: none;
+  border-radius: 8px;
+  transition: background-color 0.3s ease;
+}
+.hero-overlay .hero-btn:hover {
+  background-color: #1d4ed8;
+}
+
+/* Events Section */
+.section {
+  max-width: 1100px;
+  margin: 3rem auto;
+  padding: 2.5rem;
+  background-color: #f3f4f6;
+  border-left: 5px solid #2563eb;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.section h2 {
+  color: #2563eb;
+  margin-bottom: 1.5rem;
+  text-align: center;
+  font-size: 1.8rem;
+}
+
+/* Events Grid */
+.events-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+}
+
+.event-card {
+  background: #fff;
+  border-radius: 10px;
+  padding: 1.5rem;
+  text-align: center;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  border-top: 4px solid #2563eb;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+.event-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+}
+.event-card img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+}
+.event-card h4 {
+  color: #2563eb;
+  margin-bottom: 0.5rem;
+}
+.event-card p {
+  color: #444;
+  font-size: 0.95rem;
+}
+
+/* Organizers Section */
+.organizer-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.5rem;
+}
+
+.organizer-card {
+  background: #fff;
+  border-radius: 10px;
+  text-align: center;
+  padding: 1.5rem;
+  width: 220px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.organizer-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+}
+.organizer-card img {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  margin-bottom: 0.8rem;
+  object-fit: cover;
+}
+.organizer-card h4 {
+  color: #2563eb;
+  margin-bottom: 0.3rem;
+}
+.organizer-card p {
+  color: #555;
+  font-size: 0.95rem;
+}
+
+/* Tips Section */
+.tips-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+.tip-card {
+  background: #fff;
+  padding: 1.5rem;
+  border-radius: 10px;
+  border-left: 5px solid #2563eb;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.08);
+}
+.tip-card h4 {
+  color: #2563eb;
+  margin-bottom: 0.5rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .hero-overlay h1 { font-size: 2rem; }
+  .hero-overlay p { font-size: 1rem; }
+}
+</style>
+
+<!-- Hero Section -->
+<section class="hero">
+  <video autoplay muted loop>
+    <source src="{% static 'videos/event_promo.mp4' %}" type="video/mp4">
+  </video>
+  <div class="hero-overlay">
+    <h1>🎉 Discover & Join Amazing Events</h1>
+    <p>Find events near you, organized by top organizers and communities.</p>
+    <a href="}" class="hero-btn">Create Your Event</a>
+  </div>
+</section>
+
+<!-- Upcoming Events -->
+<div class="section">
+  <h2>📅 Upcoming Events</h2>
+  <div class="events-grid">
+    {% for event in upcoming_events %}
+    <div class="event-card">
+      <img src="{{ event.image.url }}" alt="{{ event.title }}">
+      <h4>{{ event.title }}</h4>
+      <p>{{ event.date }} | {{ event.location }}</p>
+      <a href="{% url 'events:event_detail' event.id %}" class="hero-btn" style="background-color:#2563eb;">View Details</a>
+    </div>
+    {% empty %}
+    <p style="text-align:center;">No upcoming events at the moment.</p>
+    {% endfor %}
+  </div>
+</div>
+
+<!-- Event Categories -->
+<div class="section">
+  <h2>🏷 Event Categories</h2>
+  <div class="events-grid">
+    {% for category in categories %}
+    <div class="event-card">
+      <h4>{{ category.name }}</h4>
+      <p>{{ category.description }}</p>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+
+<!-- Organizers -->
+<div class="section">
+  <h2>🧑‍💼 Meet Our Organizers</h2>
+  <div class="organizer-list">
+    {% for organizer in organizers %}
+    <div class="organizer-card">
+      <img src="{{ organizer.profile_image.url }}" alt="{{ organizer.username }}">
+      <h4>{{ organizer.username }}</h4>
+      <p>{{ organizer.role }}</p>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+
+<!-- Tips Section -->
+<div class="section">
+  <h2>💡 Event Planning Tips</h2>
+  <div class="tips-list">
+    <div class="tip-card">
+      <h4>📌 Plan Early</h4>
+      <p>Start organizing your event well in advance for better attendance and logistics.</p>
+    </div>
+    <div class="tip-card">
+      <h4>🗣 Promote Widely</h4>
+      <p>Use social media, email, and posters to reach your target audience.</p>
+    </div>
+    <div class="tip-card">
+      <h4>🎯 Set Clear Goals</h4>
+      <p>Define objectives and KPIs to measure the success of your event.</p>
+    </div>
+    <div class="tip-card">
+      <h4>🤝 Engage Attendees</h4>
+      <p>Provide interactive sessions, networking, and follow-up surveys.</p>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

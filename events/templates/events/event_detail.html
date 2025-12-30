@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<style>
+.event-detail-container {
+    max-width: 900px;
+    margin: 2rem auto;
+    padding: 2rem;
+    background-color: #fef2f2;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.event-banner {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 1.5rem;
+}
+
+.event-header h1 {
+    color: #2563eb;
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+}
+
+.event-header p {
+    color: #555;
+    font-size: 1rem;
+    margin-bottom: 1rem;
+}
+
+.event-info p {
+    margin-bottom: 0.5rem;
+}
+
+.btn-back {
+    display: inline-block;
+    margin-top: 1rem;
+    padding: 0.5rem 1rem;
+    background-color: #2563eb;
+    color: white;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.btn-back:hover {
+    background-color: #1d4ed8;
+}
+</style>
+
+<div class="event-detail-container">
+    <div class="event-header">
+        <h1>{{ event.title }}</h1>
+        {% if event.banner %}
+            <img src="{{ event.banner.url }}" alt="{{ event.title }}" class="event-banner">
+        {% else %}
+            <img src="{% static 'images/default-event.jpg' %}" alt="Default Event Banner" class="event-banner">
+        {% endif %}
+        <p>{{ event.description }}</p>
+    </div>
+
+    <div class="event-info">
+        <p><strong>Category:</strong> {{ event.category.name|default:"N/A" }}</p>
+        <p><strong>Location:</strong> {{ event.location }}</p>
+        <p><strong>Start Date:</strong> {{ event.start_date|date:"M d, Y H:i" }}</p>
+        <p><strong>End Date:</strong> {{ event.end_date|date:"M d, Y H:i" }}</p>
+        <p><strong>Organizer:</strong> {{ event.organizer.get_full_name }}</p>
+        <p><strong>Capacity:</strong> {{ event.capacity }}</p>
+    </div>
+
+    <a href="{% url 'events:event_list' %}" class="btn-back">← Back to Events</a>
+</div>
+
+{% endblock %}
+

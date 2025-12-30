@@ -1,0 +1,143 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<style>
+.profile-container {
+  max-width: 900px;
+  margin: 3rem auto;
+  padding: 2.5rem;
+  background-color: #fef2f2;
+  border-left: 5px solid #2563eb;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.profile-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+.profile-header img {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  border: 4px solid #2563eb;
+  object-fit: cover;
+}
+
+.profile-info h2 {
+  color: #2563eb;
+  margin-bottom: 0.5rem;
+}
+
+.profile-info p {
+  color: #444;
+  font-size: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.profile-actions {
+  margin-top: 1rem;
+}
+
+.profile-actions a {
+  display: inline-block;
+  padding: 0.7rem 1.5rem;
+  margin-right: 1rem;
+  background-color: #2563eb;
+  color: white;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: background-color 0.3s;
+}
+
+.profile-actions a:hover {
+  background-color: #1d4ed8;
+}
+
+/* Events Section */
+.user-events {
+  margin-top: 3rem;
+}
+
+.user-events h3 {
+  color: #2563eb;
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+.events-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+}
+
+.event-card {
+  background: #fff;
+  border-radius: 10px;
+  padding: 1.2rem;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.event-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+}
+
+.event-card h4 {
+  color: #2563eb;
+  margin-bottom: 0.5rem;
+}
+
+.event-card p {
+  color: #444;
+  font-size: 0.95rem;
+  margin-bottom: 0.5rem;
+}
+</style>
+
+<div class="profile-container">
+  <div class="profile-header">
+    <img src="{% if user.profile_image %}{{ user.profile_image.url }}{% else %}{% static 'img/default-profile.png' %}{% endif %}" 
+         alt="{{ user.username }}">
+    <div class="profile-info">
+      <h2>{{ user.get_full_name }}</h2>
+      <p><strong>Username:</strong> {{ user.username }}</p>
+      <p><strong>Email:</strong> {{ user.email }}</p>
+      <p><strong>Phone:</strong> {{ user.phone|default:"Not provided" }}</p>
+      <p><strong>Role:</strong> {{ user.role|title }}</p>
+
+      <div class="profile-actions">
+        <a href="">Edit Profile</a>
+        <a href="">Dashboard</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- User Events -->
+  <div class="user-events">
+    <h3>🎫 Your Events</h3>
+    <div class="events-grid">
+      {% for event in user_events %}
+      <div class="event-card">
+        <img src="{% if event.image %}{{ event.image.url }}{% else %}{% static 'img/default-event.png' %}{% endif %}" 
+             alt="{{ event.title }}" style="width:100%; height:150px; object-fit:cover; border-radius:8px; margin-bottom:0.8rem;">
+        <h4>{{ event.title }}</h4>
+        <p>{{ event.date }} | {{ event.location }}</p>
+        <a href="{% url 'events:event_detail' event.id %}" class="hero-btn" style="background-color:#2563eb; padding:0.5rem 1rem; font-size:0.9rem;">View</a>
+      </div>
+      {% empty %}
+      <p style="text-align:center; color:#555;">You have not created or joined any events yet.</p>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+{% endblock %}

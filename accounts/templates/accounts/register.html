@@ -1,0 +1,146 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<style>
+  .form-container {
+    max-width: 800px;
+    margin: auto;
+    padding: 2rem;
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  }
+
+  .form-container h2 {
+    text-align: center;
+    color: #2563eb;
+    margin-bottom: 1.5rem;
+    font-size: 1.75rem;
+  }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.2rem 2rem;
+  }
+
+  .form-grid .full-width {
+    grid-column: span 2;
+  }
+
+  label {
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+    display: block;
+    color: #374151;
+    font-size: 0.95rem;
+  }
+
+  input, select {
+    padding: 0.6rem;
+    border-radius: 6px;
+    border: 1px solid #d1d5db;
+    width: 100%;
+    font-size: 0.95rem;
+  }
+
+  button {
+    margin-top: 2rem;
+    padding: 0.9rem;
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 1rem;
+    cursor: pointer;
+    width: 100%;
+  }
+
+  button:hover {
+    background-color: #1e40af;
+  }
+
+  .error {
+    color: #dc2626;
+    font-size: 0.85rem;
+    margin-top: 4px;
+  }
+
+  @media (max-width: 600px) {
+    .form-grid {
+      grid-template-columns: 1fr;
+    }
+    .form-grid .full-width {
+      grid-column: span 1;
+    }
+  }
+</style>
+
+<div class="form-container">
+  <h2>📝 Create Your Account</h2>
+
+  <form method="post">
+    {% csrf_token %}
+
+    <div class="form-grid">
+
+      <!-- Username -->
+      <div>
+        <label for="id_username">Username</label>
+        {{ form.username }}
+        {% if form.username.errors %}
+          <div class="error">{{ form.username.errors }}</div>
+        {% endif %}
+      </div>
+
+      <!-- Email -->
+      <div>
+        <label for="id_email">Email</label>
+        {{ form.email }}
+        {% if form.email.errors %}
+          <div class="error">{{ form.email.errors }}</div>
+        {% endif %}
+      </div>
+
+      <!-- Phone -->
+      <div>
+        <label for="id_phone">Phone</label>
+        {{ form.phone }}
+      </div>
+
+      <!-- Role -->
+      <div>
+        <label for="id_role">Register As</label>
+        {{ form.role }}
+      </div>
+
+      <!-- Password -->
+      <div>
+        <label for="id_password1">Password</label>
+        {{ form.password1 }}
+      </div>
+
+      <!-- Confirm Password -->
+      <div>
+        <label for="id_password2">Confirm Password</label>
+        {{ form.password2 }}
+      </div>
+
+      <!-- Non field errors -->
+      {% if form.non_field_errors %}
+        <div class="full-width error">
+          {{ form.non_field_errors }}
+        </div>
+      {% endif %}
+
+    </div>
+
+    <button type="submit">Create Account</button>
+  </form>
+
+  <p style="text-align:center; margin-top:1rem;">
+    Already have an account?
+    <a href="{% url 'accounts:login' %}">Login</a>
+  </p>
+</div>
+{% endblock %}
